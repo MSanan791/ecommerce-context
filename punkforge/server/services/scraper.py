@@ -32,10 +32,16 @@ def fetch_hardware_data(search_query: str, max_results: int = 5):
         shopping_results = data.get("shopping_results", [])
         
         for item in shopping_results[:max_results]:
+            # 1. Grab the link using our fallback
+            raw_link = item.get("product_link") or item.get("link")
+            
+            # 2. Fix the space bug by safely replacing spaces with '%20'
+            clean_link = raw_link.replace(" ", "%20") if raw_link else None
+            
             results.append({
                 "name": item.get("title"),
-                "price": item.get("extracted_price"), # Gets the raw float value
-                "link": item.get("link"),
+                "price": item.get("extracted_price"), 
+                "link": clean_link, # <-- Pass the sanitized link
                 "vendor": item.get("source")
             })
             
