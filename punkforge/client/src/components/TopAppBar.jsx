@@ -1,52 +1,43 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Settings, UserCircle } from 'lucide-react';
 
 export default function TopAppBar() {
   const location = useLocation();
 
   return (
-    <header className="hidden md:flex flex-col z-50 bg-[#131313]/90 backdrop-blur-md shadow-[0_0_15px_rgba(0,242,255,0.1)] w-full fixed top-0 border-b border-[#00F2FF]/10">
-      <div className="flex justify-between items-center w-full px-8 py-4">
+    <header className="bg-[#131313]/80 backdrop-blur-xl border-b border-[#00F2FF]/10 shadow-[0_0_20px_rgba(0,242,255,0.05)] docked full-width top-0 z-50 fixed w-full">
+      <div className="flex justify-between items-center w-full px-6 py-4 max-w-[1920px] mx-auto">
         <div className="flex items-center gap-8">
-          <Link to="/" className="text-2xl font-black tracking-tighter text-[#00F2FF] uppercase font-headline">
-            PUNKFORGE
-          </Link>
-          <nav className="flex gap-6">
+          <span className="text-2xl font-black tracking-tighter text-[#00F2FF] italic font-headline uppercase">PunkForge</span>
+          <nav className="hidden md:flex items-center gap-6 font-headline tracking-tight font-bold uppercase text-sm">
             <Link
-              to="/recommendation"
-              className={`font-headline tracking-tight scale-95 active:scale-90 transition-transform hover:text-[#FF4D00] transition-colors duration-150 font-bold ${location.pathname === '/recommendation' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-neutral-400'}`}
+              to="/build"
+              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/build' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
             >
               Build
             </Link>
             <Link
               to="/"
-              className={`font-headline tracking-tight scale-95 active:scale-90 transition-transform hover:text-[#FF4D00] transition-colors duration-150 font-bold ${location.pathname === '/' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-neutral-400'}`}
+              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
             >
               Market
             </Link>
             <Link
-              to="/analytics"
-              className={`font-headline tracking-tight scale-95 active:scale-90 transition-transform hover:text-[#FF4D00] transition-colors duration-150 font-bold ${location.pathname === '/analytics' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-neutral-400'}`}
+              to="/analyze"
+              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/analyze' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
             >
               Analyze
             </Link>
           </nav>
         </div>
         <div className="flex items-center gap-4">
-          <div className="relative text-[#00F2FF]">
-            <input
-              className="bg-surface-container-lowest border border-outline-variant/15 text-on-surface rounded-lg pl-10 pr-4 py-2 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all font-body text-sm w-64"
-              placeholder="Search..."
-              type="text"
-            />
-            <Search className="absolute left-3 top-2.5 text-on-surface-variant w-4 h-4 pointer-events-none" />
+          <div className="hidden sm:flex items-center bg-surface-container-lowest border-outline-variant/15 border px-3 py-1.5 rounded-lg">
+            <span className="material-symbols-outlined text-sm text-outline">search</span>
+            <input className="bg-transparent border-none focus:ring-0 text-xs font-mono w-48 uppercase text-on-surface" placeholder="QUERY_CORE..." type="text" />
           </div>
-          <button className="text-[#00F2FF] hover:text-[#FF4D00] transition-colors duration-150 scale-95 active:scale-90 transition-transform flex items-center justify-center p-2 rounded-lg hover:bg-surface-container-highest">
-            <Settings className="w-5 h-5" />
-          </button>
-          <button className="text-[#00F2FF] hover:text-[#FF4D00] transition-colors duration-150 scale-95 active:scale-90 transition-transform flex items-center justify-center p-2 rounded-lg hover:bg-surface-container-highest">
-            <UserCircle className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-3">
+            <Link to="/settings" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">settings</Link>
+            <Link to="/pilot" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">person</Link>
+          </div>
         </div>
       </div>
     </header>

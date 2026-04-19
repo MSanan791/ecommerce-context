@@ -8,7 +8,11 @@ export default function Layout() {
     <>
       <TopAppBar />
       <SideNavBar />
-      <main className="flex-1 pt-20 md:pt-24 md:pl-64 pb-20 md:pb-8 flex flex-col min-h-screen">
+      {/*
+        Based on HTML designs:
+        Main content has classes like `lg:pl-64 pt-24 min-h-screen`
+      */}
+      <main className="lg:pl-64 pt-24 min-h-screen">
         <Outlet />
       </main>
       <BottomNavBar />
