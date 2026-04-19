@@ -12,19 +12,25 @@ export const handleChatMessage = async (req, res) => {
     try {
         console.log(`Sending to Brain: "${message}"`);
 
-        // 2. Forward the message to the Python FastAPI microservice
+        // Forward the message to the Python FastAPI microservice
         const brainResponse = await axios.post('http://127.0.0.1:8000/api/v1/agent', {
             query: message,
-            chat_history: [] // We will implement history later
+            chat_history: []
         });
 
-        // 3. Extract the AI's reply and the mocked product data
+        // 🔥 NEW: Check if the Brain sent back an error string
+        if (brainResponse.data.error) {
+            console.error("Brain returned an error:", brainResponse.data.error);
+            return res.status(500).json({ error: brainResponse.data.error });
+        }
+
+        // Extract the AI's reply and the mocked product data
         const aiReply = brainResponse.data.reply;
-        const products = brainResponse.data.products;
+        const products = brainResponse.data.products || [];
 
         console.log("Brain responded successfully!");
 
-        // 4. Send the final response back to the client
+        // Send the final response back to the client
         res.status(200).json({
             reply: aiReply,
             products: products
