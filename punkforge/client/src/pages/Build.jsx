@@ -1,6 +1,26 @@
+import { useState } from 'react';
+
 export default function Build() {
+  const [objective, setObjective] = useState('');
+  const [budgetSelected, setBudgetSelected] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleObjectiveSelect = (obj) => {
+    setObjective(obj);
+  };
+
+  const handleBudgetChange = () => {
+    setBudgetSelected(true);
+  };
+
+  const handleFinalize = () => {
+    if ((objective === 'Gaming' || objective === 'AI_Forge' || objective === 'Workstation') && budgetSelected) {
+      setIsModalOpen(true);
+    }
+  };
+
   return (
-    <div className="pt-8 pb-20 px-6 max-w-6xl mx-auto min-h-screen">
+    <div className="pt-8 pb-20 px-6 max-w-6xl mx-auto min-h-screen relative">
       {/* Configuration Wizard Header */}
       <div className="mb-12">
         <div className="flex items-center gap-2 mb-2">
@@ -30,7 +50,10 @@ export default function Build() {
           {/* Step 1: Objective Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Gaming Card */}
-            <div className="group relative overflow-hidden rounded-xl bg-surface-container-highest/40 border border-outline-variant/10 hover:border-primary-container/40 transition-all duration-300 p-6 cursor-pointer">
+            <div
+              onClick={() => handleObjectiveSelect('Gaming')}
+              className={`group relative overflow-hidden rounded-xl ${objective === 'Gaming' ? 'bg-surface-container-highest border-primary-container shadow-[0_0_15px_rgba(0,242,255,0.15)]' : 'bg-surface-container-highest/40 border-outline-variant/10 hover:border-primary-container/40'} border transition-all duration-300 p-6 cursor-pointer`}
+            >
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
                 <span className="material-symbols-outlined text-6xl" style={{ fontVariationSettings: "'FILL' 1" }}>sports_esports</span>
               </div>
@@ -39,11 +62,14 @@ export default function Build() {
               <p className="text-sm text-on-surface-variant leading-relaxed">Prioritize Frame Rates, DLSS efficiency, and ultra-low latency response times.</p>
               <div className="mt-6 flex items-center justify-between">
                 <span className="font-mono text-[10px] text-primary-container">STRESS_LEVEL: HIGH</span>
-                <span className="material-symbols-outlined text-primary-container translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all">chevron_right</span>
+                {objective === 'Gaming' ? <span className="material-symbols-outlined text-primary-container">check_circle</span> : <span className="material-symbols-outlined text-primary-container translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all">chevron_right</span>}
               </div>
             </div>
             {/* AI Card */}
-            <div className="group relative overflow-hidden rounded-xl bg-surface-container-highest border border-primary-container shadow-[0_0_15px_rgba(0,242,255,0.15)] p-6 cursor-pointer">
+            <div
+              onClick={() => handleObjectiveSelect('AI_Forge')}
+              className={`group relative overflow-hidden rounded-xl ${objective === 'AI_Forge' ? 'bg-surface-container-highest border-primary-container shadow-[0_0_15px_rgba(0,242,255,0.15)]' : 'bg-surface-container-highest/40 border-outline-variant/10 hover:border-primary-container/40'} border transition-all duration-300 p-6 cursor-pointer`}
+            >
               <div className="absolute top-0 right-0 p-4 opacity-20">
                 <span className="material-symbols-outlined text-6xl" style={{ fontVariationSettings: "'FILL' 1" }}>psychology</span>
               </div>
@@ -52,11 +78,14 @@ export default function Build() {
               <p className="text-sm text-on-surface leading-relaxed">CUDA core optimization, VRAM capacity, and tensor-flow acceleration for neural networks.</p>
               <div className="mt-6 flex items-center justify-between">
                 <span className="font-mono text-[10px] text-primary-container">CORE_FOCUS: ACTIVE</span>
-                <span className="material-symbols-outlined text-primary-container">check_circle</span>
+                {objective === 'AI_Forge' ? <span className="material-symbols-outlined text-primary-container">check_circle</span> : <span className="material-symbols-outlined text-primary-container translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all">chevron_right</span>}
               </div>
             </div>
             {/* Productivity Card */}
-            <div className="group relative overflow-hidden rounded-xl bg-surface-container-highest/40 border border-outline-variant/10 hover:border-primary-container/40 transition-all duration-300 p-6 cursor-pointer">
+            <div
+              onClick={() => handleObjectiveSelect('Workstation')}
+              className={`group relative overflow-hidden rounded-xl ${objective === 'Workstation' ? 'bg-surface-container-highest border-primary-container shadow-[0_0_15px_rgba(0,242,255,0.15)]' : 'bg-surface-container-highest/40 border-outline-variant/10 hover:border-primary-container/40'} border transition-all duration-300 p-6 cursor-pointer`}
+            >
               <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">
                 <span className="material-symbols-outlined text-6xl" style={{ fontVariationSettings: "'FILL' 1" }}>terminal</span>
               </div>
@@ -65,7 +94,7 @@ export default function Build() {
               <p className="text-sm text-on-surface-variant leading-relaxed">Multi-threaded performance for compiling, rendering, and complex CAD workloads.</p>
               <div className="mt-6 flex items-center justify-between">
                 <span className="font-mono text-[10px] text-primary-container">STABILITY: MAX</span>
-                <span className="material-symbols-outlined text-primary-container translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all">chevron_right</span>
+                {objective === 'Workstation' ? <span className="material-symbols-outlined text-primary-container">check_circle</span> : <span className="material-symbols-outlined text-primary-container translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all">chevron_right</span>}
               </div>
             </div>
           </div>
@@ -83,7 +112,11 @@ export default function Build() {
               </div>
             </div>
             <div className="relative py-6">
-              <input className="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer range-slider-custom" max="10000" min="1000" type="range" defaultValue="4250" />
+              <input
+                onChange={handleBudgetChange}
+                className="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer range-slider-custom"
+                max="10000" min="1000" type="range" defaultValue="4250"
+              />
               <div className="absolute top-1/2 left-0 w-[42%] h-1.5 bg-secondary-container -translate-y-1/2 pointer-events-none shadow-[0_0_10px_#ff571a]"></div>
             </div>
             <div className="flex justify-between font-mono text-[10px] text-on-surface-variant mt-2 uppercase tracking-widest">
@@ -135,7 +168,10 @@ export default function Build() {
                   <span className="text-on-surface">850W_PLATINUM</span>
                 </div>
               </div>
-              <button className="w-full bg-primary-container hover:bg-primary-container/90 text-on-primary font-headline font-bold uppercase py-4 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95 shadow-[0_0_20px_rgba(0,242,255,0.2)]">
+              <button
+                onClick={handleFinalize}
+                className={`w-full ${objective && budgetSelected ? 'bg-primary-container hover:bg-primary-container/90 text-on-primary shadow-[0_0_20px_rgba(0,242,255,0.2)]' : 'bg-surface-container-low text-on-surface-variant cursor-not-allowed'} font-headline font-bold uppercase py-4 rounded-lg flex items-center justify-center gap-2 transition-all active:scale-95`}
+              >
                 Finalize_Simulation
                 <span className="material-symbols-outlined">bolt</span>
               </button>
@@ -191,6 +227,35 @@ export default function Build() {
           Next_Step
         </button>
       </div>
+
+      {/* Modal Overlay */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#131313]/90 backdrop-blur-sm p-4">
+          <div className="bg-surface-container-highest rounded-xl border border-primary-container p-8 max-w-2xl w-full relative shadow-[0_0_30px_rgba(0,242,255,0.15)]">
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-4 right-4 text-outline hover:text-primary-container"
+            >
+              <span className="material-symbols-outlined">close</span>
+            </button>
+            <h2 className="text-3xl font-headline font-bold uppercase text-primary-container mb-6">Simulation Complete</h2>
+            <div className="space-y-4 mb-8">
+              <div className="bg-surface-container-lowest p-4 rounded border border-outline-variant/20">
+                <span className="text-xs font-mono text-outline uppercase block mb-1">Selected Objective</span>
+                <span className="text-lg font-headline text-white">{objective}</span>
+              </div>
+              <div className="bg-surface-container-lowest p-4 rounded border border-outline-variant/20">
+                <span className="text-xs font-mono text-outline uppercase block mb-1">Hardware Constraints</span>
+                <span className="text-sm font-mono text-on-surface-variant">Optimal specs found within parameters.</span>
+              </div>
+            </div>
+            <button className="w-full bg-secondary-container text-white font-headline font-bold uppercase py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-[#ff6a33] transition-colors shadow-[0_0_15px_rgba(255,87,26,0.3)]">
+              <span className="material-symbols-outlined">chat</span>
+              Discuss with Architect Bot
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
