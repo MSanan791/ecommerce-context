@@ -50,9 +50,9 @@ export default function Login() {
             <button className="pb-4 text-primary-container border-b-2 border-primary-container font-headline font-bold uppercase tracking-wider text-sm transition-all">
               Login
             </button>
-            <button className="pb-4 text-on-surface-variant hover:text-white font-headline font-bold uppercase tracking-wider text-sm transition-all">
+            <Link to="/signup" className="pb-4 text-on-surface-variant hover:text-white font-headline font-bold uppercase tracking-wider text-sm transition-all">
               Initialize
-            </button>
+            </Link>
           </div>
           {/* Auth Form */}
           <div className="space-y-6">
@@ -90,8 +90,8 @@ export default function Login() {
               <span className="material-symbols-outlined text-primary-container">sensors</span>
             </button>
             <div className="pt-4 flex flex-col gap-4">
-              <Link to="/" className="w-full py-4 bg-primary-container text-on-primary-container font-headline font-black uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(0,242,255,0.3)] hover:shadow-[0_0_30px_rgba(0,242,255,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all text-center">
-                INITIALIZE ACCOUNT
+              <Link to="/app" className="w-full py-4 bg-primary-container text-on-primary-container font-headline font-black uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(0,242,255,0.3)] hover:shadow-[0_0_30px_rgba(0,242,255,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all text-center">
+                LOGIN TO ACCOUNT
               </Link>
               <div className="flex items-center gap-4 py-2">
                 <div className="h-[1px] flex-1 bg-outline-variant/20"></div>
