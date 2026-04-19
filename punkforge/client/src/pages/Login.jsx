@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export default function Login() {
   return (
-    <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
+    <>
       {/* Subtle Industrial Background with Circuit Lines */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 circuit-bg opacity-40"></div>
@@ -10,8 +10,10 @@ export default function Login() {
         <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-secondary-container/5 rounded-full blur-[100px]"></div>
       </div>
 
-      {/* Auth Shell */}
-      <div className="w-full max-w-[1000px] grid md:grid-cols-2 rounded-xl overflow-hidden shadow-2xl obsidian-glass ring-1 ring-outline-variant/20 z-10">
+      {/* Main Container */}
+      <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
+        {/* Auth Shell */}
+        <div className="w-full max-w-[1000px] grid md:grid-cols-2 rounded-xl overflow-hidden shadow-2xl obsidian-glass ring-1 ring-outline-variant/20">
         {/* Branding/Visual Side */}
         <div className="hidden md:flex flex-col justify-between p-12 bg-surface-container-lowest relative overflow-hidden">
           <div className="absolute inset-0 opacity-20 grayscale hover:grayscale-0 transition-all duration-700">
@@ -42,7 +44,7 @@ export default function Login() {
         </div>
 
         {/* Interaction Side */}
-        <div className="p-8 md:p-12 flex flex-col justify-center bg-[#131313]/90 backdrop-blur-xl">
+        <div className="p-8 md:p-12 flex flex-col justify-center">
           {/* Toggle Header */}
           <div className="flex gap-8 mb-10 border-b border-outline-variant/10">
             <button className="pb-4 text-primary-container border-b-2 border-primary-container font-headline font-bold uppercase tracking-wider text-sm transition-all">
@@ -116,8 +118,10 @@ export default function Login() {
         </div>
       </div>
 
+      </div>
+
       {/* Footnote Status */}
-      <div className="fixed bottom-6 left-6 hidden lg:flex items-center gap-4 z-10">
+      <div className="fixed bottom-6 left-6 hidden lg:flex items-center gap-4">
         <div className="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest/80 border border-outline-variant/20 rounded-full">
           <span className="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
           <span className="font-mono text-[10px] tracking-widest text-on-surface-variant">NODE_01_SYNCHRONIZED</span>
@@ -128,12 +132,12 @@ export default function Login() {
       </div>
 
       {/* Secondary Decorative Element */}
-      <div className="fixed top-6 right-6 font-mono text-[10px] text-primary-container/40 leading-tight hidden lg:block select-none pointer-events-none z-10">
+      <div className="fixed top-6 right-6 font-mono text-[10px] text-primary-container/40 leading-tight hidden lg:block select-none pointer-events-none">
         0x45 0x72 0x61 0x73 0x65<br />
         0x46 0x6F 0x72 0x67 0x65<br />
         0x53 0x79 0x73 0x74 0x65<br />
         0x6D 0x5F 0x43 0x6F 0x72
       </div>
-    </div>
+    </>
   );
 }
