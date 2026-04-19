@@ -1,35 +1,37 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Terminal, Box, Wrench, LineChart } from 'lucide-react';
 
 export default function BottomNavBar() {
   const location = useLocation();
 
   const getLinkClasses = (path) => {
     const isActive = location.pathname === path;
-    const baseClasses = "flex flex-col items-center justify-center font-['Inter'] text-[10px] font-bold uppercase transition-transform duration-200";
     if (isActive) {
-      return `${baseClasses} text-[#00F2FF] shadow-[0_0_10px_rgba(0,242,255,0.4)] scale-110`;
+      return "flex flex-col items-center gap-1 text-[#00F2FF]";
     }
-    return `${baseClasses} text-neutral-600 hover:text-[#FF4D00]`;
+    return "flex flex-col items-center gap-1 text-gray-500";
+  };
+
+  const getIconStyle = (path) => {
+    return location.pathname === path ? { fontVariationSettings: "'FILL' 1" } : {};
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 md:hidden bg-[#131313]/95 backdrop-blur-lg border-t border-[#00F2FF]/20 rounded-t-lg shadow-[0_-5px_20px_rgba(0,0,0,0.5)]">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-[#131313]/90 backdrop-blur-xl border-t border-[#00F2FF]/10 flex justify-around items-center py-4 z-50">
       <Link to="/" className={getLinkClasses('/')}>
-        <Terminal className="w-6 h-6 mb-1" />
-        Home
+        <span className="material-symbols-outlined" style={getIconStyle('/')}>shopping_cart</span>
+        <span className="text-[10px] font-bold uppercase font-mono">Market</span>
       </Link>
-      <Link to="#" className={getLinkClasses('#')}>
-        <Box className="w-6 h-6 mb-1" />
-        Vault
+      <Link to="/build" className={getLinkClasses('/build')}>
+        <span className="material-symbols-outlined" style={getIconStyle('/build')}>construction</span>
+        <span className="text-[10px] font-bold uppercase font-mono">Build</span>
       </Link>
-      <Link to="/recommendation" className={getLinkClasses('/recommendation')}>
-        <Wrench className="w-6 h-6 mb-1" />
-        Forge
+      <Link to="/analyze" className={getLinkClasses('/analyze')}>
+        <span className="material-symbols-outlined" style={getIconStyle('/analyze')}>query_stats</span>
+        <span className="text-[10px] font-bold uppercase font-mono">Analyze</span>
       </Link>
-      <Link to="/analytics" className={getLinkClasses('/analytics')}>
-        <LineChart className="w-6 h-6 mb-1" />
-        Stats
+      <Link to="/pilot" className={getLinkClasses('/pilot')}>
+        <span className="material-symbols-outlined" style={getIconStyle('/pilot')}>person</span>
+        <span className="text-[10px] font-bold uppercase font-mono">Pilot</span>
       </Link>
     </nav>
   );

@@ -3,28 +3,75 @@
 @tailwind utilities;
 
 @layer utilities {
-  .neon-glow-primary {
-    box-shadow: 0 0 24px rgba(0, 242, 255, 0.15);
-  }
-  .neon-glow-primary-active {
-    box-shadow: 0 0 32px rgba(0, 242, 255, 0.25);
-  }
-  .neon-glow-secondary {
-    box-shadow: 0 0 24px rgba(255, 77, 0, 0.15);
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   }
   .glass-panel {
-    background: rgba(58, 57, 57, 0.4);
-    backdrop-filter: blur(20px);
-  }
-  .glass-hud {
+    background: rgba(53, 53, 52, 0.4);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
-  .cyber-grid {
-    background-image: linear-gradient(to right, rgba(58, 73, 75, 0.1) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(58, 73, 75, 0.1) 1px, transparent 1px);
-    background-size: 20px 20px;
+  .kinetic-glow {
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
   }
+  .kinetic-glow-hover:hover {
+    box-shadow: 0 0 25px rgba(0, 242, 255, 0.2);
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 100px 1fr;
+  }
+  .radar-grid {
+    background-image: radial-gradient(circle, rgba(0, 242, 255, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .neon-accent {
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 24px rgba(0, 242, 255, 0.15);
+  }
+  .text-glow {
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #1c1b1b 25%, #2a2a2a 50%, #1c1b1b 75%);
+    background-size: 200% 100%;
+  }
+
+  .circuit-bg {
+    background-image: radial-gradient(circle at 2px 2px, rgba(0, 242, 255, 0.05) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+  .obsidian-glass {
+    background: rgba(19, 19, 19, 0.8);
+    backdrop-filter: blur(20px);
+  }
+  .glowing-input:focus-within {
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+  }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #131313; }
+::-webkit-scrollbar-thumb { background: #353534; border-radius: 10px; }
+
+input[type="range"].range-slider-custom::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #ff571a;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 87, 26, 0.6);
 }
 
 body {
