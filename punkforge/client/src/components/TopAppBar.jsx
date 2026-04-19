@@ -10,20 +10,20 @@ export default function TopAppBar() {
           <span className="text-2xl font-black tracking-tighter text-[#00F2FF] italic font-headline uppercase">PunkForge</span>
           <nav className="hidden md:flex items-center gap-6 font-headline tracking-tight font-bold uppercase text-sm">
             <Link
-              to="/build"
-              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/build' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
+              to="/app/build"
+              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/app/build' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
             >
               Build
             </Link>
             <Link
-              to="/"
-              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
+              to="/app"
+              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/app' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
             >
               Market
             </Link>
             <Link
-              to="/analyze"
-              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/analyze' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
+              to="/app/analyze"
+              className={`hover:text-white transition-colors hover:text-[#00F2FF] hover:bg-[#353534]/50 active:scale-95 duration-150 px-2 py-1 ${location.pathname === '/app/analyze' ? 'text-[#00F2FF] border-b-2 border-[#00F2FF] pb-1' : 'text-gray-400'}`}
             >
               Analyze
             </Link>
@@ -35,8 +35,8 @@ export default function TopAppBar() {
             <input className="bg-transparent border-none focus:ring-0 text-xs font-mono w-48 uppercase text-on-surface" placeholder="QUERY_CORE..." type="text" />
           </div>
           <div className="flex items-center gap-3">
-            <Link to="/settings" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">settings</Link>
-            <Link to="/pilot" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">person</Link>
+            <Link to="/app/settings" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">settings</Link>
+            <Link to="/app/pilot" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">person</Link>
           </div>
         </div>
       </div>
