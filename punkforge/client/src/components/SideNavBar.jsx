@@ -14,7 +14,7 @@ export default function SideNavBar() {
 
   return (
     <aside className="hidden lg:flex flex-col h-screen border-r border-[#00F2FF]/5 bg-[#131313] w-64 fixed left-0 top-0 pt-24 z-40">
-      {location.pathname !== '/settings' ? (
+      {location.pathname !== '/app/settings' ? (
         <>
           <div className="px-6 mb-8">
             <div className="flex items-center gap-3 mb-2">
@@ -32,7 +32,7 @@ export default function SideNavBar() {
               <span className="material-symbols-outlined text-lg">memory</span>
               System Status
             </Link>
-            <Link to="/build" className={getLinkClasses('/build')}>
+            <Link to="/app/build" className={getLinkClasses('/app/build')}>
               <span className="material-symbols-outlined text-lg">biotech</span>
               Simulations
             </Link>
@@ -40,7 +40,7 @@ export default function SideNavBar() {
               <span className="material-symbols-outlined text-lg">speed</span>
               Overclock
             </Link>
-            <Link to="/analyze" className={getLinkClasses('/analyze')}>
+            <Link to="/app/analyze" className={getLinkClasses('/app/analyze')}>
               <span className="material-symbols-outlined text-lg">terminal</span>
               Diagnostics
             </Link>
@@ -58,7 +58,7 @@ export default function SideNavBar() {
             <p className="text-gray-500 font-mono text-[10px] tracking-[0.2em]">V.2.0.4-KINETIC</p>
           </div>
           <nav className="flex-1">
-            <Link to="/settings" className={getLinkClasses('/settings')}>
+            <Link to="/app/settings" className={getLinkClasses('/app/settings')}>
               <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>settings</span>
               <span>General</span>
             </Link>
@@ -66,7 +66,7 @@ export default function SideNavBar() {
               <span className="material-symbols-outlined">memory</span>
               <span>System Status</span>
             </Link>
-            <Link to="/build" className={getLinkClasses('/build')}>
+            <Link to="/app/build" className={getLinkClasses('/app/build')}>
               <span className="material-symbols-outlined">biotech</span>
               <span>Simulations</span>
             </Link>
@@ -74,7 +74,7 @@ export default function SideNavBar() {
               <span className="material-symbols-outlined">speed</span>
               <span>Overclock</span>
             </Link>
-            <Link to="/analyze" className={getLinkClasses('/analyze')}>
+            <Link to="/app/analyze" className={getLinkClasses('/app/analyze')}>
               <span className="material-symbols-outlined">terminal</span>
               <span>Diagnostics</span>
             </Link>
