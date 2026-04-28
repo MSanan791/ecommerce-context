@@ -1,8 +1,14 @@
 import { Link, useLocation } from 'react-router-dom';
-
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 export default function TopAppBar() {
   const location = useLocation();
-
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+  const handleLogoutClick = () => {
+    logout(); // Clear the state/storage
+    navigate('/login'); // Manually redirect
+  };
   return (
     <header className="bg-[#131313]/80 backdrop-blur-xl border-b border-[#00F2FF]/10 shadow-[0_0_20px_rgba(0,242,255,0.05)] docked full-width top-0 z-50 fixed w-full">
       <div className="flex justify-between items-center w-full px-6 py-4 max-w-[1920px] mx-auto">
@@ -37,6 +43,15 @@ export default function TopAppBar() {
           <div className="flex items-center gap-3">
             <Link to="/app/settings" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">settings</Link>
             <Link to="/app/pilot" className="material-symbols-outlined text-gray-400 hover:text-[#00F2FF] transition-all active:scale-95 p-2 rounded-lg hover:bg-[#353534]/50">person</Link>
+          </div>
+          <div>
+            <button 
+              onClick={handleLogoutClick}
+              className="flex items-center gap-2 px-4 py-2 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-md transition-colors"
+            >
+              <span className="material-symbols-outlined">logout</span>
+              <span className="font-mono text-sm uppercase tracking-wider">Log Out</span>
+            </button>
           </div>
         </div>
       </div>

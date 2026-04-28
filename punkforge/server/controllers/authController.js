@@ -32,17 +32,19 @@ export const login = async (req, res) => {
         if (!isMatch) {
             return res.status(401).json({ message: "Invalid credentials" });
         }
-
+        console.log("🔑 Secret during LOGIN:", process.env.JWT_SECRET);
         // Generate a JWT token if the password is correct
         const token = jwt.sign(
             { id: user.id }, 
             process.env.JWT_SECRET, 
             { expiresIn: '1h' }
         );
-
+        
+    
+        
         res.status(200).json({
             message: "Login successful",
-            token,
+            token: token,
             user: {
                 id: user.id,
                 username: user.username,

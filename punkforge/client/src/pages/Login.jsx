@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -19,14 +21,16 @@ export default function Login() {
         email,
         password
       });
-
+      console.log("SERVER RESPONSE DATA:", response.data);
       // Save the token to local storage so the user stays logged in
-      localStorage.setItem('punkforge_token', response.data.token);
-      
+      // Save the token to local storage so the user stays logged in
+      login(response.data.user,response.data.token);
+
       // Redirect to the dashboard or market page
-      navigate('/pilot'); 
+      navigate('/app/pilot');
       
     } catch (err) {
+      console.error("🚨 REAL LOGIN ERROR:", err);
       setError(err.response?.data?.message || 'Failed to connect to the mainframe.');
     } finally {
       setIsLoading(false);
@@ -89,21 +93,32 @@ export default function Login() {
           {/* Auth Form */}
           <div className="space-y-6">
             <div className="space-y-2">
-              <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Identity Tag (Email) value={email} onChange={(e) => setEmail(e.target.value)} </label>
+              <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Identity Tag (Email)</label>
               <div className="glowing-input relative flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-lg group focus-within:border-primary-container/50 transition-all">
                 <span className="material-symbols-outlined absolute left-3 text-on-surface-variant group-focus-within:text-primary-container">alternate_email</span>
-                <input className="w-full bg-transparent border-none py-4 pl-10 pr-4 text-white focus:ring-0 placeholder:text-outline/40" placeholder="user@punkforge.net" type="email" />
+                <input 
+                  className="w-full bg-transparent border-none py-4 pl-10 pr-4 text-white focus:ring-0 placeholder:text-outline/40" 
+                  placeholder="user@punkforge.net" 
+                  type="email" 
+                  value={email} 
+                  onChange={(e) => setEmail(e.target.value)} 
+                />
               </div>
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-end mb-1">
-                <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Access Protocol (Password) value={password} // Add this
-  onChange={(e) => setPassword(e.target.value)}</label>
+                <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Access Protocol (Password)</label>
                 <a className="text-[10px] uppercase tracking-tighter text-outline hover:text-primary-container transition-colors" href="#">Recover?</a>
               </div>
               <div className="glowing-input relative flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-lg group focus-within:border-primary-container/50 transition-all">
                 <span className="material-symbols-outlined absolute left-3 text-on-surface-variant group-focus-within:text-primary-container">lock</span>
-                <input className="w-full bg-transparent border-none py-4 pl-10 pr-4 text-white focus:ring-0 placeholder:text-outline/40" placeholder="••••••••••••" type="password" />
+                <input 
+                    className="w-full bg-transparent border-none py-4 pl-10 pr-4 text-white focus:ring-0 placeholder:text-outline/40" 
+                    placeholder="••••••••••••" 
+                    type="password" 
+                    value={password} 
+                    onChange={(e) => setPassword(e.target.value)} 
+                  />
                 <button className="px-3 text-on-surface-variant hover:text-white transition-colors">
                   <span className="material-symbols-outlined text-sm">visibility_off</span>
                 </button>
