@@ -1,6 +1,38 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 export default function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogin = async (e) => {
+    e.preventDefault(); // Prevent page reload
+    setIsLoading(true);
+    setError('');
+
+    try {
+      const response = await axios.post('http://localhost:3000/api/auth/login', {
+        email,
+        password
+      });
+
+      // Save the token to local storage so the user stays logged in
+      localStorage.setItem('punkforge_token', response.data.token);
+      
+      // Redirect to the dashboard or market page
+      navigate('/pilot'); 
+      
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to connect to the mainframe.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="relative z-10 flex min-h-screen items-center justify-center p-6">
       {/* Subtle Industrial Background with Circuit Lines */}
@@ -55,7 +87,7 @@ export default function Login() {
           {/* Auth Form */}
           <div className="space-y-6">
             <div className="space-y-2">
-              <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Identity Tag (Email)</label>
+              <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Identity Tag (Email) value={email} onChange={(e) => setEmail(e.target.value)} </label>
               <div className="glowing-input relative flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-lg group focus-within:border-primary-container/50 transition-all">
                 <span className="material-symbols-outlined absolute left-3 text-on-surface-variant group-focus-within:text-primary-container">alternate_email</span>
                 <input className="w-full bg-transparent border-none py-4 pl-10 pr-4 text-white focus:ring-0 placeholder:text-outline/40" placeholder="user@punkforge.net" type="email" />
@@ -63,7 +95,8 @@ export default function Login() {
             </div>
             <div className="space-y-2">
               <div className="flex justify-between items-end mb-1">
-                <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Access Protocol (Password)</label>
+                <label className="font-label text-xs uppercase tracking-widest text-on-surface-variant block ml-1">Access Protocol (Password) value={password} // Add this
+  onChange={(e) => setPassword(e.target.value)}</label>
                 <a className="text-[10px] uppercase tracking-tighter text-outline hover:text-primary-container transition-colors" href="#">Recover?</a>
               </div>
               <div className="glowing-input relative flex items-center bg-surface-container-lowest border border-outline-variant/30 rounded-lg group focus-within:border-primary-container/50 transition-all">
@@ -88,9 +121,18 @@ export default function Login() {
               <span className="material-symbols-outlined text-primary-container">sensors</span>
             </button>
             <div className="pt-4 flex flex-col gap-4">
-              <Link to="/" className="w-full py-4 bg-primary-container text-on-primary-container font-headline font-black uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(0,242,255,0.3)] hover:shadow-[0_0_30px_rgba(0,242,255,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all text-center">
-                INITIALIZE ACCOUNT
-              </Link>
+              {error && (
+                <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/50 text-red-500 text-xs font-mono uppercase tracking-widest">
+                  {error}
+                </div>
+              )}
+              <button 
+                    onClick={handleLogin}
+                    disabled={isLoading}
+                    className="w-full py-4 bg-primary-container text-on-primary-container font-headline font-black uppercase tracking-widest rounded-lg shadow-[0_0_20px_rgba(0,242,255,0.3)] hover:shadow-[0_0_30px_rgba(0,242,255,0.5)] hover:scale-[1.02] active:scale-[0.98] transition-all text-center disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {isLoading ? 'SYNCING...' : 'INITIALIZE ACCOUNT'}
+              </button>
               <div className="flex items-center gap-4 py-2">
                 <div className="h-[1px] flex-1 bg-outline-variant/20"></div>
                 <span className="text-[10px] font-mono uppercase text-outline">or connect via</span>

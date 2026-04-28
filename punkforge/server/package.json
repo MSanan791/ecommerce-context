@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "type": "module", 
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon index.js"
@@ -13,12 +13,17 @@
   "license": "ISC",
   "dependencies": {
     "axios": "^1.x.x",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.x.x",
     "dotenv": "^16.x.x",
     "express": "^4.x.x",
-    "pg": "^8.x.x"
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.20.0",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8"
   },
   "devDependencies": {
-    "nodemon": "^3.x.x"
+    "nodemon": "^3.x.x",
+    "sequelize-cli": "^6.6.5"
   }
 }
