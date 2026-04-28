@@ -29,45 +29,51 @@ Follow these steps in order to boot up the complete PunkForge stack locally.
 ### 1. The Database (Docker)
 We use Docker to ensure everyone has the exact same database environment without local conflicts. 
 
-1. Open Docker Desktop and ensure the engine is running (Green indicator).
-2. Open a terminal in the root `punkforge/` directory.
-3. Run the following command to download and start the PostgreSQL container:
+ 1. Open Docker Desktop and ensure the engine is running (Green indicator).
+ 2. Open a terminal in the root `punkforge/` directory.
+ 3. Run the following command to download and start the PostgreSQL container:
    ```bash
    docker-compose up -d
+   ```
 (Note: The database is intentionally mapped to port 5433 to avoid conflicts with any existing local PostgreSQL installations).
 
-2. The Server (Node.js Orchestrator)
+### 2. The Server (Node.js Orchestrator)
 The server handles user sessions, database interactions, and routes messages to the AI Brain.
 
 Open a new terminal and navigate to the server folder:
 
-Bash
+```Bash
 cd server
+```
 Install the Node dependencies:
 
-Bash
+```Bash
 npm install
+```
 Create a .env file in the server/ directory and add the following database credentials:
 
-Code snippet
+
+```Code snippet
 PORT=3000
 DB_USER=admin
 DB_PASSWORD=password123
 DB_HOST=127.0.0.1
 DB_PORT=5433
 DB_NAME=punkforge
+```
 Start the development server:
 
 Bash
 npm run dev
 You should see "🚀 Server is listening" and "🗄️ PostgreSQL Connected" in the terminal.
 
-3. The Brain (FastAPI AI Agent)
+### 3. The Brain (FastAPI AI Agent)
 The brain handles all LLM reasoning and SerpApi data fetching.
 
 Open a new terminal and navigate to the brain folder:
 
-Bash
+
+```Bash
 cd brain
 Create a virtual environment:
 
@@ -80,41 +86,48 @@ Activate the virtual environment:
 Windows: venv\Scripts\activate
 
 Mac/Linux: source venv/bin/activate
+```
 
 Install the Python dependencies:
 
-Bash
+```Bash
 pip install -r requirements.txt
+```
 Start the FastAPI server:
 
-Bash
+```Bash
 uvicorn main:app --reload --port 8000
+```
 You should see "Application startup complete." in the terminal.
 
-4. The Client (React Frontend)
+### 4. The Client (React Frontend)
 The user interface.
 
 Open a new terminal and navigate to the client folder:
 
-Bash
+```Bash
 cd client
+```
 Install the React dependencies:
 
-Bash
+```Bash
 npm install
+```
 Start the Vite development server:
 
-Bash
+```Bash
 npm run dev
+```
 Open your browser and navigate to http://localhost:5173.
 
 🧪 Testing the Stack
 To verify the Node-to-Python bridge is working, you can send a POST request to http://localhost:3000/api/chat with the following JSON body:
 
-JSON
+```JSON
 {
   "message": "I am looking for a 1440p gaming CPU"
 }
+```
 You should receive a 200 OK response with a simulated product recommendation.
 
 
