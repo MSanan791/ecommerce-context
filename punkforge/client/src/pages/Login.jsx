@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { useAuth } from '../context/AuthContext';
 
 export default function Login() {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -19,15 +21,16 @@ export default function Login() {
         email,
         password
       });
-
+      console.log("SERVER RESPONSE DATA:", response.data);
       // Save the token to local storage so the user stays logged in
       // Save the token to local storage so the user stays logged in
-      localStorage.setItem('punkforge_token', response.data.token);
+      login(response.data.user,response.data.token);
 
       // Redirect to the dashboard or market page
       navigate('/app/pilot');
       
     } catch (err) {
+      console.error("🚨 REAL LOGIN ERROR:", err);
       setError(err.response?.data?.message || 'Failed to connect to the mainframe.');
     } finally {
       setIsLoading(false);

@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import Layout from './components/Layout';
 import Market from './pages/Market';
 import Analyze from './pages/Analyze';
@@ -11,6 +12,7 @@ import Signup from './pages/Signup';
 function App() {
   return (
     <BrowserRouter>
+    <AuthProvider>
       <Routes>
         {/* Redirect root to login initially */}
         <Route path="/" element={<Navigate to="/login" replace />} />
@@ -24,6 +26,7 @@ function App() {
           <Route path="build" element={<Build />} />
         </Route>
       </Routes>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

@@ -1,11 +1,53 @@
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
 export default function Pilot() {
+  const [profile, setProfile] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      const token = localStorage.getItem('punkforge_token');
+      
+      // If no token exists, boot them back to login
+      if (!token) {
+        navigate('/login');
+        return;
+      }
+
+      try {
+        const response = await axios.get('http://localhost:3000/api/users/profile', {
+          headers: {
+            Authorization: `Bearer ${token}` // Send the token in the headers
+          }
+        });
+        setProfile(response.data);
+      } catch (error) {
+        console.error("Failed to fetch profile", error);
+        localStorage.removeItem('punkforge_token'); // Clear bad token
+        navigate('/login');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProfile();
+  }, [navigate]);
+
+  if (loading) {
+    return <div className="p-12 text-primary-container font-mono text-sm animate-pulse">ESTABLISHING NEURAL LINK...</div>;
+  }
+
   return (
     <div className="px-6 lg:px-12 max-w-[1600px] pb-12">
       {/* Profile Hero Section */}
       <section className="relative mb-12">
         <div className="absolute inset-0 bg-gradient-to-r from-primary-container/5 to-transparent rounded-xl -z-10"></div>
         <div className="flex flex-col md:flex-row items-center md:items-end gap-8 p-8">
-          {/* Pilot Avatar */}
+          
+          {/* Avatar Section Remains the Same... */}
           <div className="relative">
             <div className="w-40 h-40 rounded-xl overflow-hidden border-2 border-[#00F2FF]/20 glow-cyan">
               <img alt="User Pilot Profile" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ2o6-qxTQuX_uDbFmCGlNsPH6DalQsU-CCW4EHtT5tQU0WaUxTxIqd83sOWLXaZkXUylTExkDUbzuMY593NMRUWUb9qT4YY4MAXhmVVAm6zbIf0I_J0quqDfJw4optTVjRee9FssMqy4Dk2-P0-a8fRO2MgUmJYQ0jLVVad6ftHunIrF-mfgCIBmr_h2uOCiZS0QoFQw0Foesen_j-WjHKuN2v4Yj2IDXEJDT8Dc3sW52kKH7eHlBtu6aq6Wz2-0podmARvSKjhrr" />
@@ -14,12 +56,20 @@ export default function Pilot() {
               Rank: Elite
             </div>
           </div>
+
           <div className="flex-1 text-center md:text-left">
             <div className="flex flex-col md:flex-row md:items-center gap-4 mb-2">
-              <h1 className="text-4xl lg:text-5xl font-headline font-black uppercase tracking-tight italic text-primary-container text-glow">Xenon_Architect</h1>
+              {/* DYNAMIC USERNAME INSERTED HERE */}
+              <h1 className="text-4xl lg:text-5xl font-headline font-black uppercase tracking-tight italic text-primary-container text-glow">
+                {profile?.username || "Unknown_Pilot"}
+              </h1>
               <span className="bg-surface-container-highest border border-[#00F2FF]/10 text-[#00F2FF] px-3 py-1 text-[10px] font-mono uppercase tracking-widest rounded-full self-center md:self-auto">verified_pilot</span>
             </div>
-            <p className="text-on-surface-variant font-body max-w-xl mb-6">Master hardware technician specialized in high-entropy liquid cooling systems and neural-link overclocking architectures.</p>
+            
+            {/* DYNAMIC EMAIL INSERTED HERE */}
+            <p className="text-on-surface-variant font-body max-w-xl mb-6 font-mono text-sm">
+              Comm_Link: {profile?.email}
+            </p>
             {/* Stats Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-surface-container-low p-4 rounded-lg border-l-2 border-primary-container">
