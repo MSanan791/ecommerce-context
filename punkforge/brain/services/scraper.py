@@ -50,6 +50,8 @@ def fetch_hardware_data(search_query: str, max_results: int = 5):
                 "image": image_url 
             })
             
+
+            
         return results
 
     except Exception as e:
