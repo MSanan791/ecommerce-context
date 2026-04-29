@@ -41,3 +41,4 @@ export const handleChatMessage = async (req, res) => {
         res.status(500).json({ error: "The PunkForge AI is currently offline." });
     }
 };
+

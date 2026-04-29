@@ -5,7 +5,8 @@ import { connectDB } from './config/db.js';
 import chatRoutes from './routes/chatRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import authRoutes from './routes/authRoutes.js';
-
+import aiRoutes from './routes/aiRoutes.js';
+import buildRoutes from './routes/buildRoutes.js';
 
 // Load environment variables (we'll use this for DB credentials later)
 dotenv.config();
@@ -29,7 +30,8 @@ app.use('/api/users', userRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/auth', authRoutes);
-
+app.use('/api/ai', aiRoutes);
+app.use('/api/builds', buildRoutes);
 // 3. connecting DB
 
 connectDB();

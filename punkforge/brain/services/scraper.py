@@ -6,7 +6,7 @@ load_dotenv()
 
 def fetch_hardware_data(search_query: str, max_results: int = 5):
     """
-    Fetches live Google Shopping data using SerpApi.
+    Fetches live Google Shopping data using SerpApi, now including product images!
     """
     api_key = os.getenv("SERPAPI_API_KEY")
     
@@ -34,15 +34,20 @@ def fetch_hardware_data(search_query: str, max_results: int = 5):
         for item in shopping_results[:max_results]:
             # 1. Grab the link using our fallback
             raw_link = item.get("product_link") or item.get("link")
-            
-            # 2. Fix the space bug by safely replacing spaces with '%20'
             clean_link = raw_link.replace(" ", "%20") if raw_link else None
+            
+            # 2. Extract the image thumbnail
+            image_url = item.get("thumbnail")
+            
+            # 🔥 THE FIX: Prefer the raw string price for accuracy, fallback to extracted
+            raw_price = item.get("price") or str(item.get("extracted_price"))
             
             results.append({
                 "name": item.get("title"),
-                "price": item.get("extracted_price"), 
-                "link": clean_link, # <-- Pass the sanitized link
-                "vendor": item.get("source")
+                "price": raw_price, # <-- Send the raw string
+                "link": clean_link,
+                "vendor": item.get("source"),
+                "image": image_url 
             })
             
         return results
